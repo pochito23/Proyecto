@@ -13,7 +13,7 @@ import { setFondo, setColor } from './modules.js/dom.mjs';
 import { h2, p, strong } from './modules.js/etiquetas.mjs';
 import { destinos } from './modules.js/datos.mjs';
 
-const $ = id => document.querySelector(`#${id}`);
+const buscar = id => document.querySelector(`#${id}`);
 const contenedor = html => Object.assign(document.createElement('div'), { innerHTML: html });
 const limpiar = nodo => { nodo.innerHTML = ''; };
 
@@ -43,16 +43,17 @@ const tarjeta = d => {
     caja.appendChild(createElement('div', `${d.tipo} · ${d.zona} · máx ${d.limite} personas`));
     return caja;
 };
+
 const pintarDestinos = tipo => {
-    const lista = $('listaDestinos');
+    const lista = buscar('listaDestinos');
     limpiar(lista);
     filtrar(tipo).forEach(d => lista.appendChild(tarjeta(d)));
-    $('contador').innerText = `Mostrando ${filtrar(tipo).length} de ${destinos.length}`;
+    buscar('contador').innerText = `Mostrando ${filtrar(tipo).length} de ${destinos.length}`;
 };
 
 
 const armarDestinos = () => {
-    const panel = $('panelDestinos');
+    const panel = buscar('panelDestinos');
     panel.appendChild(createElement('h2', 'Destinos'));
     filtros.forEach(t => panel.appendChild(createElement('button', t, estiloBoton, () => pintarDestinos(t))));
     panel.appendChild(Object.assign(createElement('small', ''), { id: 'contador' }));
@@ -80,20 +81,20 @@ const [botonAcerca, dlgAcerca] = createDialog('acerca', 'Acerca de', contenidoAc
 const [botonStats, dlgStats] = createDialog('stats', 'Estadísticas', contenidoStats(), estiloBoton, { margin: '0 0 0 auto', height: '100vh', maxHeight: '100vh', minWidth: '300px' });
 const [botonAyuda, dlgAyuda] = createDialog('ayuda', 'Ayuda', contenidoAyuda(), estiloBoton, { margin: 'auto auto 0 auto', width: '100%', boxSizing: 'border-box' });
 
-$('cabecera').appendChild(createElement('h1', 'Zentura'));
-$('cabecera').appendChild(createElement('em', 'Sin viajes largos ni maletas: a menos de 50 minutos de la ciudad.'));
-$('menu').appendChild(createElement('button', 'Tema', estiloBoton, () => aplicarTema(siguienteTema())));
-$('menu').appendChild(botonStats);
-$('menu').appendChild(botonAcerca);
-$('menu').appendChild(botonAyuda);
-$('pie').appendChild(createElement('small', 'Zentura jose corea, acxel canales, janior barahona · UNAH 2026 · ISC-204 Paradigmas de Programacion', { display: 'block', marginTop: '24px', backgroundColor: '#2e7d32', borderRadius: '4px', fontSize: '24px' }));
+buscar('cabecera').appendChild(createElement('h1', 'Zentura'));
+buscar('cabecera').appendChild(createElement('em', 'Sin viajes largos ni maletas: a menos de 50 minutos de la ciudad.'));
+buscar('menu').appendChild(createElement('button', 'Tema', estiloBoton, () => aplicarTema(siguienteTema())));
+buscar('menu').appendChild(botonStats);
+buscar('menu').appendChild(botonAcerca);
+buscar('menu').appendChild(botonAyuda);
+buscar('pie').appendChild(createElement('small', 'Zentura jose corea, acxel canales, janior barahona · UNAH 2026 · ISC-204 Paradigmas de Programacion', { display: 'block', marginTop: '24px', backgroundColor: '#2e7d32', borderRadius: '4px', fontSize: '24px' }));
 document.body.appendChild(dlgAcerca);
 document.body.appendChild(dlgStats);
 document.body.appendChild(dlgAyuda);
 
-Object.assign($('principal').style, { position: 'relative', height: '500px' });
-Object.assign($('panelDestinos').style, { position: 'absolute', top: '0px', left: '0px', width: '48%', height: '100%', overflow: 'auto' });
-Object.assign($('panelRutas').style, { position: 'absolute', top: '0px', right: '0px', width: '48%' });
+Object.assign(buscar('principal').style, { position: 'relative', height: '500px' });
+Object.assign(buscar('panelDestinos').style, { position: 'absolute', top: '0px', left: '0px', width: '48%', height: '100%', overflow: 'auto' });
+Object.assign(buscar('panelRutas').style, { position: 'absolute', top: '0px', right: '0px', width: '48%' });
 
 armarDestinos();
 pintarDestinos('todos');
